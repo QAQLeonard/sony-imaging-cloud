@@ -1,28 +1,28 @@
 # SONY IMAGING CLOUD · 索尼云创
 
-索尼云创 Android App 的使用与机型接入文档。
+索尼云创 Android／iOS 客户端的使用与机型接入文档。
 
-社区网站：[sony.leonardsaikou.top](https://sony.leonardsaikou.top/)
+**最新预览版：0.2.0-preview（2026-12-09）**
 
-| 读者 | 文档 | 内容 |
+- [下载安装包](https://github.com/QAQLeonard/sony-imaging-cloud/releases/tag/v0.2.0-preview)：Android APK 和供自行签名的 iOS IPA。
+- [更新说明](CHANGELOG.zh-CN.md)：苹果配色恢复、Android UI 整合、签名差异与各平台范围。
+- [使用说明](USER_GUIDE.zh-CN.md)：社区、本地素材、连接相机和安装。
+- [机型接入文档](INTEGRATION.zh-CN.md)：固定命令、机内适配、能力字段和联调。
+- 社区网站：[sony.leonardsaikou.top](https://sony.leonardsaikou.top/)。
+
+| 平台 | 系统要求 | 当前发行 |
 | --- | --- | --- |
-| App 使用者 | [使用说明](USER_GUIDE.zh-CN.md) | 安装、社区与本地素材、连接相机、外观和声音更新、常见问题 |
-| 其他机型开发者 | [机型接入文档](INTEGRATION.zh-CN.md) | 分工、固定命令、素材与二进制格式、机内适配、客户端联调和验收 |
+| Android | Android 10+ | 恢复苹果风格配色，整合开发者 ui.10 的筛选、推荐、胶卷列表、素材管理和照片草稿扩展 |
+| iOS | iOS 17+ | Xcode 26.3 实际编译的 arm64 iPhoneOS 包，保留原生四页及素材／相机功能，安装前需自行签名 |
 
-## 当前状态
+Android 照片社区的线上服务仍需部署，默认使用本机草稿与预览。该扩展及部分 Android UI 功能尚未移植到 iOS，详见更新说明。
 
-- Android App：`0.1.0-preview`，Android 10 及以上。
-- 当前实现针对 Sony α7C II／ILCE-7CM2；其他机型尚未宣布支持。
-- 已完成 Android 10／15 模拟器、素材转换与本地模拟 SSH 接口验证。
-- 真实相机的蓝牙配对、热点连接、SSH、素材写入及重启后的效果仍待实机验收。
-- 首次授信与固件安装沿用电脑端流程；App 负责社区与素材更新，不负责首次刷机。
+Android APK 沿用原项目预览签名；开发者的重签 ui.10 包使用不同证书，不能直接覆盖，请先保存素材和草稿。iOS IPA 是待用户签名包，不是点开即装的已签名版本。
 
-App 为闭源软件。本仓库仅维护文档，不包含 App 或机内实现源码，也不包含固件、机身备份、签名密钥或安装包。接口示例用于说明接入方式，不是其他机型已经适配成功的证明。
+本轮通过 Android 编译、41 项单元测试、611 项增量规则检查、Lint 无错误及 Android 15 模拟器页面检查；iOS 23 项共用代码测试和 iPhoneOS Release 编译通过。真实手机、相机配对／热点、写入与效果仍需分别验收。
 
-## 许可：非商用
+首次机身授信和固件安装沿用电脑端流程。当前客户端面向 A7C II／ILCE-7CM2，其他机型须完成适配与联调。
 
-本仓库原创文档与接口示例沿用原项目的 **PolyForm Noncommercial License 1.0.0**，完整条款见 [LICENSE](LICENSE)。未经单独授权，不授予商业用途许可；具体适用范围以许可原文为准。
+客户端和机内组件保持闭源；公开 Git 仓库仅维护文档，安装包放在 Releases。iOS 源码仅在经用户批准的私有仓库构建分支中编译。原厂固件、备份、证书、私钥和访问凭证不公开。
 
-仓库公开只用于提供使用与接入文档，App 与机内组件源码继续保持闭源。第三方材料保留各自的权利与许可。
-
-文档基线：2026-11-05。后续机型是否可用，以明确列出的适配与实机验证结果为准。
+本仓库原创文档与接口示例沿用 **PolyForm Noncommercial License 1.0.0**，完整条款见 [LICENSE](LICENSE)。第三方组件保留各自许可。
