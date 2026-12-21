@@ -1,28 +1,32 @@
-# SONY IMAGING CLOUD · 索尼云创
+# 索尼云创 · Sony Imaging Cloud
 
-索尼云创 Android／iOS 客户端的使用与机型接入文档。
+用手机浏览和管理创意外观、快门声音，在已安装配套固件的 Sony A7C II（ILCE-7CM2）上更新素材。
 
-**iOS 最新预览版：0.3.0-preview；Android：0.2.0-preview（2026-12-09）**
+[索尼云创网站](https://sony.leonardsaikou.top/) · [下载 v1.01](https://github.com/QAQLeonard/sony-imaging-cloud/releases/tag/v1.01) · [A7C2Tools 电脑端](https://github.com/QAQLeonard/a7c2-tools) · [使用说明](USER_GUIDE.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md)
 
-- [下载安装包](https://github.com/QAQLeonard/sony-imaging-cloud/releases)：Android APK 和供自行签名的 iOS IPA。
-- [更新说明](CHANGELOG.zh-CN.md)：iOS 原生登录、照片与素材扩展、验证范围及历史版本。
-- [使用说明](USER_GUIDE.zh-CN.md)：社区、本地素材、连接相机和安装。
-- [机型接入文档](INTEGRATION.zh-CN.md)：固定命令、机内适配、能力字段和联调。
-- 社区网站：[sony.leonardsaikou.top](https://sony.leonardsaikou.top/)。
+## 下载 1.01
 
-| 平台 | 系统要求 | 当前发行 |
+| 平台 | 安装包 | 安装说明 |
 | --- | --- | --- |
-| Android | Android 10+ | 恢复苹果风格配色，整合开发者 ui.10 的筛选、推荐、胶卷列表、素材管理和照片草稿扩展 |
-| iOS | iOS 17+ | 0.3.0：原生登录、照片草稿／服务接入、筛选／推荐／胶卷列表、素材批量管理／回收站／ZIP 和主题设置；安装前需自行签名 |
+| Android 10 及以上 | [下载 APK](https://github.com/QAQLeonard/sony-imaging-cloud/releases/download/v1.01/SonyImagingCloud-Android-1.01.apk) | 沿用项目原签名，已验证从 1.00 覆盖安装。安装过其他签名的版本时，请先导出素材并备份草稿。 |
+| iOS 17 及以上 | [下载 IPA](https://github.com/QAQLeonard/sony-imaging-cloud/releases/download/v1.01/SonyImagingCloud-iOS-1.01-selfsign.ipa) | 安装前需要自行签名。系统版本号为 1.0.1，构建号 101。 |
 
-两端照片社区的线上服务仍需独立部署；未配置时可使用本机草稿、参数编辑和预览。iOS 新增功能和安装步骤见 [iOS 0.3 使用补充](USER_GUIDE.ios-0.3.zh-CN.md)。
+[核对 SHA-256](https://github.com/QAQLeonard/sony-imaging-cloud/releases/download/v1.01/SHA256SUMS.txt)
 
-Android APK 沿用原项目预览签名；开发者的重签 ui.10 包使用不同证书，不能直接覆盖，请先保存素材和草稿。iOS IPA 是待用户签名包，不是点开即装的已签名版本。
+## 从素材库开始
 
-本轮通过 Android 编译、41 项单元测试、611 项增量规则检查、Lint 无错误及 Android 15 模拟器页面检查；iOS 0.3 的 30 项 Core 测试、iPhoneOS Release 编译和模拟器交互结果见新版更新说明。真实手机、相机配对／热点、写入与效果仍需分别验收。
+- **自定义图标**　在素材库打开外观，点“写入相机”，输入 1–4 个字符即可查看两种尺寸的菜单图标。比如将图标设为 `NC18`，机内名称仍可叫“街拍”，拍摄时记录的照片 ID 仍为 `T018`。
+- **批量分配**　选择“批量写入外观”，将同一款外观填入多个槽位，或按顺序分配多款外观。每个槽位都能单独调整名称和图标。确认前请检查清单。
+- **发现和照片社区**　按品牌、风格和格式筛选素材。照片社区在同一款 App 内，可编辑白平衡、保存本机草稿和预览。线上浏览与发布照片需要另外配置照片服务。
 
-首次机身授信和固件安装沿用电脑端流程。当前客户端面向 A7C II／ILCE-7CM2，其他机型须完成适配与联调。
+## 连接相机前
 
-客户端和机内组件保持闭源；公开 Git 仓库仅维护文档，安装包放在 Releases。iOS 源码仅在经用户批准的私有仓库构建分支中编译。原厂固件、备份、证书、私钥和访问凭证不公开。
+首次安装配套固件请使用 [A7C2Tools 电脑端](https://github.com/QAQLeonard/a7c2-tools/blob/main/README.zh-CN.md)。仅安装 App 不会改变机身固件或增加可用槽位。1.01 会读取机身实际开放的 6、12 或 18 槽。批量写入遇到错误即停止，已完成的槽位保留。连接中断或结果不明时，先查看上次写入记录并核对机身状态，避免重复写入。
 
-本仓库原创文档与接口示例沿用 **PolyForm Noncommercial License 1.0.0**，完整条款见 [LICENSE](LICENSE)。第三方组件保留各自许可。
+本版已完成自动化测试和模拟器检查。实体手机连接、写入及机内显示仍需实机验收。首次安装或修改机身存在风险，请先阅读电脑端的风险说明并备份重要数据。
+
+## 开发与许可
+
+本仓库维护[使用文档](USER_GUIDE.zh-CN.md)与[机型接入说明](INTEGRATION.zh-CN.md)。客户端及机内组件闭源，安装包在 [Releases](https://github.com/QAQLeonard/sony-imaging-cloud/releases) 提供。其他机型需单独适配与联调。
+
+本仓库原创文档与接口示例沿用 [PolyForm Noncommercial License 1.0.0](LICENSE)。第三方组件保留各自许可。
